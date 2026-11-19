@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny catch-all
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerifiedOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+
+    // DENY all direct client writes to users/{uid}/files/...
+    // Uploads are permitted ONLY via Cloud Functions (requestUpload/confirmUpload) + Private Cloudinary
+    // to prevent bypassing the 15 GB aggregate quota and 60 MB server-side per-file cap.
+    match /users/{uid}/files/{allPaths=**} {
+      allow read: if isVerifiedOwner(uid);
+      allow write: if false;
+    }
+
+    // DENY all direct client writes to legacy vault/{uid}/...
+    match /vault/{uid}/{allPaths=**} {
+      allow read: if isVerifiedOwner(uid);
+      allow write: if false;
+    }
+
+    // DENY all direct client writes to profile/{uid}/... (handled via Cloud Functions + Cloudinary Private)
+    match /profile/{uid}/{allPaths=**} {
+      allow read: if isVerifiedOwner(uid);
+      allow write: if false;
+    }
+  }
+}

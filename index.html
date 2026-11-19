@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563EB" />
+    <meta name="robots" content="index, follow" />
+    <title>ProVault – Student Cloud Workspace &amp; Online Code Lab</title>
+    <meta name="description" content="Secure 15 GB student cloud vault, GitHub repository organizer, and Monaco Code Lab supporting Python, C, C++, Java, JavaScript, and HTML live preview." />
+    <meta name="keywords" content="ProVault, student coding platform, online code compiler, Monaco code editor, cloud storage for students, C C++ Java Python runner, student portfolio" />
+    <meta name="author" content="Nikhil Kumar Karingu" />
+    <link rel="canonical" href="https://provault.vercel.app/" />
+    <meta property="og:site_name" content="ProVault" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="ProVault – Student Cloud Workspace &amp; Online Code Lab" />
+    <meta property="og:description" content="Secure 15 GB student cloud vault, GitHub repository organizer, and Monaco Code Lab supporting Python, C, C++, Java, JavaScript, and HTML live preview." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://provault.vercel.app/" />
+    <meta property="og:image" content="https://provault.vercel.app/pwa-512x512.png" />
+    <meta property="og:image:alt" content="ProVault Student Cloud Workspace and Online Code Lab" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ProVault – Student Cloud Workspace &amp; Online Code Lab" />
+    <meta name="twitter:description" content="Secure 15 GB student cloud vault, GitHub repository organizer, and Monaco Code Lab supporting Python, C, C++, Java, JavaScript, and HTML live preview." />
+    <meta name="twitter:image" content="https://provault.vercel.app/pwa-512x512.png" />
+    <meta name="twitter:image:alt" content="ProVault Student Cloud Workspace and Online Code Lab" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ProVault" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" id="provault-base-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "ProVault",
+            "url": "https://provault.vercel.app/",
+            "description": "Secure 15 GB student cloud vault and online Monaco Code Lab for Python, C, C++, Java, JavaScript, and HTML."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ProVault",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://provault.vercel.app/",
+            "description": "Cloud workspace for students featuring 15 GB storage, GitHub project imports, and an interactive multi-language Code Lab.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("provault_theme");
+          if (saved === "dark") {
+            document.documentElement.classList.add("dark");
+            document.documentElement.dataset.theme = "dark";
+            document.documentElement.style.colorScheme = "dark";
+          } else {
+            document.documentElement.dataset.theme = "light";
+            document.documentElement.style.colorScheme = "light";
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-[#2563EB]/15 selection:text-[#2563EB]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

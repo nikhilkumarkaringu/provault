@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "ProVault – Student Cloud Workspace & Code Lab",
+  "short_name": "ProVault",
+  "description": "Secure 15 GB student cloud vault, GitHub project organizer, and interactive Monaco Code Lab supporting Python, C, C++, Java, JavaScript, and HTML.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#2563EB",
+  "background_color": "#FFFFFF",
+  "categories": ["education", "developer", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

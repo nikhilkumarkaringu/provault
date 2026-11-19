@@ -1,0 +1,6 @@
+{
+  "name": "ProVault",
+  "description": "Store, preview, and organize files in 15 GB encrypted cloud storage, import GitHub repos, and run code in ProVault Code Lab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

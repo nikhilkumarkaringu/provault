@@ -1,0 +1,411 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Email-verified ProVault account profile with private media references and server-managed 15 GB quota usage.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase Auth UID of the account owner."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "description": "Owner email address."
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Public handle without spaces."
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Student or developer full display name."
+        },
+        "gender": {
+          "type": "string",
+          "maxLength": 16,
+          "enum": ["", "Male", "Female", "Others"],
+          "description": "Optional gender selection."
+        },
+        "collegeName": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "College or university name."
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Academic engineering or degree branch."
+        },
+        "yearSemester": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Current academic year and semester."
+        },
+        "dob": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Date of birth string."
+        },
+        "linkedInUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "LinkedIn profile URL."
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "GitHub profile URL."
+        },
+        "skills": {
+          "type": "array",
+          "description": "Bounded list of up to 50 technical skills."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 250000,
+          "description": "Short-lived 5-minute signed profile avatar URL."
+        },
+        "bannerURL": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Short-lived 5-minute signed profile banner URL."
+        },
+        "photoURLPublicId": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Private Cloudinary asset publicId for profile photo (managed by Cloud Functions)."
+        },
+        "bannerURLPublicId": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Private Cloudinary asset publicId for profile banner (managed by Cloud Functions)."
+        },
+        "isProfileCompleted": {
+          "type": "boolean",
+          "description": "Whether onboarding setup has been completed."
+        },
+        "storageUsedBytes": {
+          "type": "integer",
+          "description": "Server-only total bytes stored across the user's 15 GB quota."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of most recent profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "username",
+        "fullName",
+        "gender",
+        "collegeName",
+        "branch",
+        "yearSemester",
+        "dob",
+        "linkedInUrl",
+        "githubUrl",
+        "skills",
+        "photoURL",
+        "bannerURL",
+        "isProfileCompleted",
+        "storageUsedBytes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultFile": {
+      "title": "VaultFile",
+      "description": "Private cloud file metadata stored in Firestore (MAX 60 MB, 30-day Trash support).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase Auth UID of the file owner."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable UID of the file owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "description": "Display file name with extension."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "enum": [
+            "documents",
+            "certificates",
+            "spreadsheets",
+            "presentations",
+            "code",
+            "design",
+            "database",
+            "media",
+            "links",
+            "autocad",
+            "storage"
+          ],
+          "description": "Vault category identifier."
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "enum": [
+            "documents",
+            "certificates",
+            "spreadsheets",
+            "presentations",
+            "code",
+            "design",
+            "database",
+            "media",
+            "links",
+            "autocad",
+            "storage"
+          ],
+          "description": "Canonical category identifier matching category."
+        },
+        "extension": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Normalized file extension (e.g. .py, .html, .pdf, Link)."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Raw file byte size (MAX 62,914,560 bytes / 60 MB)."
+        },
+        "sizeFormatted": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Human-readable file size."
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "MIME content type."
+        },
+        "folderId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional custom folder ID or empty string."
+        },
+        "storageProvider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "enum": [
+            "cloudinary",
+            "firestore-inline",
+            "firestore-chunked",
+            "github-link",
+            "firebase-storage"
+          ],
+          "description": "Backing storage engine for this file."
+        },
+        "cloudinaryType": {
+          "type": "string",
+          "enum": ["private"],
+          "description": "Always private for Cloudinary assets."
+        },
+        "cloudinaryResourceType": {
+          "type": "string",
+          "enum": ["image", "video", "raw"],
+          "description": "Cloudinary resource type."
+        },
+        "cloudinaryVersion": {
+          "type": "integer",
+          "description": "Cloudinary asset version."
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Private Cloudinary public_id."
+        },
+        "downloadUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "HTTPS URL for uploaded file or github-link."
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 600000,
+          "description": "Editable source code text or inline preview text."
+        },
+        "chunkCount": {
+          "type": "integer",
+          "description": "Legacy chunk count."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "trashed"],
+          "description": "Active or 30-day trashed status."
+        },
+        "isDeleted": {
+          "type": "boolean",
+          "description": "Whether file is currently in 30-day Trash."
+        },
+        "deletedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when moved to Trash (or null)."
+        },
+        "purgeAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Auto-purge deadline 30 days after deletion (or null)."
+        },
+        "isStarred": {
+          "type": "boolean",
+          "description": "Whether the file is starred/pinned by the owner for quick access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest edit or rename."
+        }
+      },
+      "required": [
+        "ownerId",
+        "userId",
+        "name",
+        "category",
+        "categoryId",
+        "extension",
+        "sizeBytes",
+        "sizeFormatted",
+        "mimeType",
+        "folderId",
+        "storageProvider",
+        "storagePath",
+        "downloadUrl",
+        "content",
+        "chunkCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultFolder": {
+      "title": "VaultFolder",
+      "description": "Custom color-coded organizational folder inside users/{uid}/folders.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable UID of the folder owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name of the folder."
+        },
+        "colorHex": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{3,8}$",
+          "description": "Hex color code for folder icon badge."
+        },
+        "allowedFormats": {
+          "type": "array",
+          "description": "Bounded list of up to 60 allowed file extensions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest folder update."
+        }
+      },
+      "required": ["userId", "name", "colorHex", "allowedFormats", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Server-written security and vault activity audit entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Server-sent user notification in users/{uid}/notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "security"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Verified owner-only profile document with server-side 15 GB quota tracking."
+    },
+    "/users/{uid}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/VaultFile" },
+      "description": "Verified owner-only vault files (MAX 60 MB, 30-day Trash lifecycle, private Cloudinary signed URLs)."
+    },
+    "/users/{uid}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/VaultFolder" },
+      "description": "Verified owner-only custom folders."
+    },
+    "/users/{uid}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Server-written owner-read activity logs."
+    },
+    "/users/{uid}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Server-written owner-read notifications."
+    }
+  }
+}

@@ -1,0 +1,93 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // 1. User profiles & user-scoped subcollections
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      match /files/{fileId} {
+        allow create: if isOwner(userId) && request.resource.data.ownerId == request.auth.uid;
+        allow read: if isOwner(userId);
+        allow update, delete: if isOwner(userId) && (
+          resource.data.ownerId == request.auth.uid ||
+          resource.data.userId == request.auth.uid
+        );
+
+        match /chunks/{chunkId} {
+          allow read, write: if isOwner(userId);
+        }
+      }
+
+      match /folders/{folderId} {
+        allow create: if isOwner(userId) && request.resource.data.userId == request.auth.uid;
+        allow read: if isOwner(userId);
+        allow update, delete: if isOwner(userId) && resource.data.userId == request.auth.uid;
+      }
+
+      match /activityLogs/{logId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /notifications/{notificationId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /pendingUploads/{uploadId} {
+        allow read, write: if false;
+      }
+    }
+
+    // 2. Top-level files collection
+    match /files/{fileId} {
+      allow create: if request.auth != null && request.resource.data.ownerId == request.auth.uid;
+      allow read, update, delete: if request.auth != null && (
+        resource.data.ownerId == request.auth.uid ||
+        resource.data.userId == request.auth.uid
+      );
+    }
+
+    // 3. Legacy top-level vault collections (owner-scoped)
+    match /vault_files/{fileId} {
+      allow create: if request.auth != null && request.resource.data.ownerId == request.auth.uid;
+      allow read, update, delete: if request.auth != null && (
+        resource.data.ownerId == request.auth.uid ||
+        resource.data.userId == request.auth.uid
+      );
+    }
+
+    match /vault_folders/{folderId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // 4. Server-only registry collections
+    match /rateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    match /admins/{adminUid} {
+      allow read, write: if false;
+    }
+
+    // 5. Wildcard rule: authenticated users can only access their own documents/files
+    match /{document=**} {
+      allow create: if request.auth != null && (
+        request.resource.data.ownerId == request.auth.uid ||
+        request.resource.data.userId == request.auth.uid
+      );
+      allow read, update, delete: if request.auth != null && (
+        resource.data.ownerId == request.auth.uid ||
+        resource.data.userId == request.auth.uid
+      );
+    }
+  }
+}
